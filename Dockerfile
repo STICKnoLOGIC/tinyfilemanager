@@ -5,7 +5,7 @@
 #docker push tinyfilemanager/tinyfilemanager:master
 
 # how to use?
-# docker run -d -v /absolute/path:/var/www/html/data -p 80:80 --restart=always --name tinyfilemanager tinyfilemanager/tinyfilemanager:master
+# docker run -d -v /absolute/path:/var/www/html/data -p 80:8080 --restart=always --name tinyfilemanager tinyfilemanager/tinyfilemanager:master
 
 # if run in China and Docker Hub times out, use Github Package instead
 # FROM ghcr.io/serversideup/php:8.5-cli-alpine
