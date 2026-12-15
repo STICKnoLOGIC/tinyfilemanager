@@ -2829,6 +2829,9 @@ function fm_get_zip_info($path, $ext)
             $filenames = array();
             for ($i = 0; $i < $zip->numFiles; $i++) {
                 $stat = $zip->statIndex($i);
+                if ($stat === false) {
+                    continue;
+                }
                 $zip_folder = substr($stat['name'], -1) == '/';
                 $filenames[] = array(
                     'name' => $stat['name'],
