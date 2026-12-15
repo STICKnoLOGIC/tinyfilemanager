@@ -17,7 +17,7 @@ USER root
 # if run in China
 # RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories
 
-RUN install-php-extensions gd
+RUN install-php-extensions zip
 
 WORKDIR /var/www/html
 
