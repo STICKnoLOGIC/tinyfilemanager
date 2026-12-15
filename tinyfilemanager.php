@@ -2825,7 +2825,7 @@ function fm_get_zip_info($path, $ext)
 {
     if ($ext == 'zip' && class_exists('ZipArchive')) {
         $zip = new ZipArchive();
-        if ($zip->open($path) === true) {
+        if (filesize($path) > 0 && $zip->open($path, ZipArchive::RDONLY) === true) {
             $filenames = array();
             for ($i = 0; $i < $zip->numFiles; $i++) {
                 $stat = $zip->statIndex($i);
