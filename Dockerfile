@@ -15,7 +15,7 @@ FROM serversideup/php:8.5-cli-alpine
 USER root
 
 # if run in China
-# RUN sed -i 's/dl-cdn.alpinelinux.org/://aliyun.com' /etc/apk/repositories
+# RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories
 
 RUN install-php-extensions gd
 
