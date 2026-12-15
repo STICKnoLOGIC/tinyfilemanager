@@ -2708,14 +2708,14 @@ function fm_get_display_path($file_path)
 function fm_is_exclude_items($name, $path)
 {
    $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
-    
-    // Explicitly define fallback to prevent PHP 8.x undefined variable panics
+
+    // Fall back to an empty list if FM_EXCLUDE_ITEMS is missing or invalid
     $exclude_items = defined('FM_EXCLUDE_ITEMS') ? FM_EXCLUDE_ITEMS : array();
-    
+
     if (is_string($exclude_items) && version_compare(PHP_VERSION, '7.0.0', '<')) {
         $exclude_items = unserialize($exclude_items);
     }
-    
+
     if (!is_array($exclude_items)) {
         $exclude_items = array();
     }
