@@ -19,8 +19,10 @@ USER root
 
 RUN install-php-extensions zip
 
+USER www-data
+
 WORKDIR /var/www/html
 
 COPY tinyfilemanager.php index.php
 
-CMD ["php", "-S", "0.0.0.0:80"]
+CMD ["php", "-S", "0.0.0.0:8080"]
