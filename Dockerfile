@@ -23,6 +23,6 @@ USER www-data
 
 WORKDIR /var/www/html
 
-COPY tinyfilemanager.php index.php
+COPY --chown=www-data:www-data tinyfilemanager.php index.php
 
 CMD ["php", "-S", "0.0.0.0:8080"]
